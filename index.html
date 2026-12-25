@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>粉雪圣诞 · 竖屏圣诞树</title>
+<meta name="theme-color" content="#07091b">
+<meta name="description" content="小爱心轻轻跳起，绕出一棵粉色圣诞树，轻点树身，星光变成雪花。">
+<meta property="og:title" content="粉雪圣诞 · 竖屏圣诞树">
+<meta property="og:description" content="下雪了，祝你圣诞快乐。">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='56'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#050814}
+#dawn{background:radial-gradient(ellipse at 50% 70%,#251224,#05091a 60%,#02040a);position:fixed;inset:0;z-index:9999;text-align:center;color:#ffdfef;transition:opacity .24s;overflow:hidden}
+#dawn canvas{width:100%;height:100%;position:absolute;inset:0}
+#dawn i{position:absolute;bottom:26%;left:calc(50% - .5em);width:1em;font:normal min(11vw,6vh)/1 Georgia,serif;text-shadow:0 0 10px #ff9bc5,0 0 23px #ff9bc5;animation:hop .7s cubic-bezier(.33,.64,.64,1) alternate infinite}
+#dawn b{position:absolute;left:0;top:86%;width:100%;font:14px serif;letter-spacing:.22em;animation:lit 1.3s alternate infinite}
+#dawn:after{position:absolute;content:"";top:74%;height:5vh;left:18%;width:64%;transform:translateY(-50%);background:radial-gradient(ellipse,#ff9bc5b0,#ff9bc533 25%,transparent 67%);animation:lit .7s alternate-reverse infinite}
+@keyframes lit{from{opacity:.36}to{opacity:.98}}
+@keyframes hop{from{transform:translateY(0) scale(1.1,.87)}to{transform:translateY(-16vh) rotate(-15deg)}}
+</style></head><body>
+<div id="dawn"><canvas></canvas><i>♥</i><b>星光正在聚拢</b></div>
+<script>
+(function(){
+ var box=document.getElementById('dawn'),c=box.firstChild,g=c.getContext('2d'),r=Math.random,H=c.height=1360,W=c.width=Math.ceil(1360*innerWidth/innerHeight);
+ for(var i=0;i<1600;i++){
+  var d=1+r()*2;
+  g.fillStyle=i%2?'#ff9bc5':'#ffffff';g.globalAlpha=r()*.72;g.fillRect(W*r(),i<710?H*r():1007+22*(r()-.5)*r(),d,d)
+ }
+ g.fillStyle='#ff9bc5';g.font='18px monospace';g.globalAlpha=.47;g.fillText('// Christmas Eve',W*.04,297);
+ setTimeout(function(){if(box.parentNode){box.lastChild.textContent='轻触屏幕，重新点亮';box.onclick=function(){location.reload()}}},18000)
+})()
+</script>
+<style id="baseStyle">
+@font-face{font-family:Vibes;src:url(data:font/woff2;base64,d09GMgABAAAAABrYABEAAAAANzgAABp6AAEaXgAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbgRYcg0QGYAB0CIE4CZwMEQgKunS0VwE2AiQDXAswAAQgBYkGByAMgVYbxDJFR2jYODA28Fccxf/H5IYMwRWgq/ZDhWWxyY7djSCGRoqRwd5dbWSaRP1YMKIXYtdmsViiB0HqXPPxYfFXZaWr3OFXvP9StQTpLucUomMv2F71eNEU7AyNkGSWh+fX/Dz3DSX5yRLiLADMMnumCl/hgNQqWzCmrvH/q2nvfVX1qru6BS00UJtZhjgyD0gykCbcZnmQfRRQkHe05R3TOidLgtVfBdgDuK0wjgGOyo0sI7FwZDpExMKO62jj7r468WhuE7f7mULWRiidrr7lr2UPMctMyD/JayoeYrJ7UiNNSdXR0gABlv/7HwBW4DRbBu3SkmMz5M28PXnR+otKtM21rHy4+InDDBdxos4t8HzaTC6qhBX4yg97tAE62JBMCfsckoLSec9F7aLernrawxi0rp3cDgpZ0IOwDWb3BzQgJiVrkNp5fx6YNt00iK3/f81ee+/LzGdwv0jCfQJVFAZIqMkb6Lx3ZyHJwkyyhNl/zmbyCQMfQRVZbVcWk8UUEBVq9t9V6Lr6squ0tTW2wrqarGyUetfNwqQQfbo/Zn7Rm5323bMcRogQIRAcf83lBei6+BOJ6JjPFkPiEgTs+Xe0GSG27/SimMi9yyN9mAgF7CDr3b0+1IexQTedIoga8uAnztQas8k9fQkIYRrL0zYYq1w7QgrCsizCe0hQSnE4XCkhdcImkJRGase8wUfJZZNXnw71YJIEx1freNhpeMsZm8jAtk2Ujt83XzPh+Dw6fNOjx8BkhNCoal1JXb3cM4Kp/U+RMMYX4TqYrnu3m3swQzBixkhYVSeEtC60JXVZuEne9kv5exSjyQZpC96zDOMFhzzGuWb7sBl7OiOitN6r5ku0oMp26ui0/XglRCFiRCUgYzQ6yshSoXWCuHXSicW0pEEVVOlUrm1RcVC8x5Ew7hiPm4OG9mFi12yPyUAIQo+aGuiDGNKnVAT7el2JCxZjTbdweF67DgUcmO+K72m29f8n5B9SATg9dqdXaEqkmHh7zAgSTVTeRB47R9a3KC9wpOSmB572pwATnrJ7P04v/jb1bQP6dOuUEWKRToyt46bUfY0seTFbov9X8sd+GarVRllI/IQG+/8/m7berET6+n7WcJHdfhz1/0t+qPHG0BrHD0nG3vGb5yv1XyO9QofSv2ekfP9fxnuDPgE7YRhF3p8gcvUeffMzMLZG11OaS7vziPD83xZbDma6a6wF18CiDjqQLCbvIODnuUNArVqHhDT7cv7Mku+ToKTki5jv+9LeRwS/LoSQIdjPDepy0YlajcnT3LtkTf4usrC8c0nuPvVdIs0Z8ilYD3uxS6fatKB8MkgxFM0JaXPYSzXSCN+doKqfXVea4HA2RO8Fi/Q4/RVO/KYtKuuXjMjew2T6SzNPUYqqzw1d2dRpJjYkh+Dw3QSZS/vusgFHJCx9gHT6bAIm3BTjQQGEE+IMbAZw9SwstE1mjcmNJ/nEkxnsMU5Y9mNscoQixjggvoOkqT46GDIUlOdGsDgJWOaxzRtrI5QdOulagYgXq+1lCJ+1Y2bBb104z3q4ZTUvndL6v19OUYYGHFXthDQxeRqDRhuF7E0owvw7VkA9OSxg2Osgsg324Ma8Cmj1GdGeQ53HWlgth4FQXivC2YmSfcFpIJvjwEgaNP056MykLA79XSsfcFPl5ISwPAoVe0N5kmHbWqRJeRh1eenEXyObNhfpNmcw0e6EnYRo8yIyHiDC55WwHx4XuacZ2Bq18a51RFFEbY9Dc73Dw0wSIcp3boLXuPmIp8NN8ooGsQheat51OVFy0LYWYkzSvkmJmVdHHO+/hqK6g3idcE8XjgTe74T3X+6FjJ2BxImTKIj3v9lxWhgqnlhEsIhwX6IH9FaHFlWQPlHzJJaimGj7bp283mtZPbY0jgGBCBL9OTES5RgvBqU0Ocsmk49YgDkdQARzHaX09LalsFQwsfc1EDcvQyLmCRucvaTj6uVliS2dWvLe8wDJJw2VkhwO3hNr16IjjYJUz1G1MIJqJqCGSahlCuoYQz3T0MAsaGQ2NDFT0wstQk50fv81qFTQ25rRxvZ9Q4amle+Z+4d2KD/d5mMJNaJtgsrhlauUKLEZfWxBxVZUbEPFdlTsQMVOVOxCxW5U7EFtHIDUsoVBf6I6S1+31M9sA2UGKrd0CBY75n3TcgxDZCwlbdC8odt79jBpOIAR49JQIoN7dZeP4VbhtDAM92OszmiSsgc2jkGe0K8ex5LaxZ7nGBSEMhoLIn0AiMjuC90oY2kh4m6ZgNQyjsIFi/0H5JhEda52ZEbUQ5wdFZhCEZK+IZWMQeuaaXvbvvvAvvEsYdfsva/AfJdJaeH0Xcc0QJoq8yhH+eCBS0gWcNnbawdMpG4zYTYzZVKhtqDN20SFN+0sq2evwr7SdTU0Xq2vRr/fdjiUttWuizpKaC5amfY843PTwyimRmHmRlWvmA2Qab9La+llFc8glY7yhlEcjhB+0X0dMslBqhIqy5STu2bPMHYUVYXCXEhq7qebeWyJjllGhEjlXClX6w3F0FdFcED2KPKpeSmL5wD6nAy+NXyW7VBJrdZY11qBM+KhHe3w9isYI5cZa94smTThF7/6jZfAetYeV+nn+dHKdDwLlYpLjQxcxTAx0xikjlUZSvM9y6zzZ5+aya4XELK2u8eLYDqmTVwCM9H6d15ph9lmRvjQrBjywXIE6Sp1Kv6XZkLmE8BluqJKLZVueKlbQXEc5EduZWH/Lca1zCPju9kda90wtmrKbSQLqzWY7nEjLiHtXm71eBDdSARedlKLP9xhndunxGETrbm50nYVBbQLMVnqc2DqAvm+kB6qVDJqWwtn4QJkHSK/8a2hA/YbrjOCjREkuMmS3ALiAdvmCnZGkOAuS/497APCisUAwbWRgoByIFAmkAHVwIE2ElAPJA3PyDMTeWYhz2zkpdOixFzegjcC0GdRQA65QIgcRoYBYgWUKK4oVVxBpgByBZ0FCvk8UqkLQQ2lQlrWqdcbZJobFAChVRHoVEBfScDGQQFHBZqU/oqzOQwWFbCqgK2S+Iq7Ih6KeCriZSq4qYC7CvGIQ8OnEr6U8K2EH1PBVwX8VDT+J+Lf/fr2+aPXOlXr2wtqjY3R97B7yO3J4lN2DpcVof4ForoRow1b5JVOhHIeUD0AY8AI6M4AJIQIS/3G+kmPZTbfnyzEqvhrVTbo8qz7mUWmOFiIzVdWd9IP44fIu3rFsd3gWzSKINbe64PsC1A4zAAHAjJlLarZBIwxjlHSGGCbgLKpNBixj6F71D51kCgyaa3xm7+w4m5YSgX3XrxoPq4bDgNfzIeQQCZuZddLdO30FmRcnDXcPBHDcMcPxbensyxKmUNW9iEF1HRIRti0SZMfvDb0oRB5xgTwF9txIFOQYImdrhpciXR12S+OvhM4ZdXx4Qp1aaG5B1o9gMW6HA9nt8ZoLWFqdpZysdTkSPHjx1I07YExzKQeT7iBMMAIoK+z4YZzM0BtyE1wHpDRa8m0PVVhpH34dFFf9kRSFVxgWnfPV6Ys3E1dy7+q3na4DPAmNzHICbeDcHWOO0o8XjRxlsU/JAr+YThJBRA/9iyYERzGKf87YQpkwmVrH4lKtnM5Tpg2p30O3xwTOZedgYfmsxRmUcX2UphpLd32MuQf4YIGovtutFjEgdlslay4r2JfEKBKwPhxL4e65gEZzKpSAsJpTOtx7HFKiSc9eLVaddsT7kAE2sKeE7uoHFDt/KyrArVPE6APO3BvtoobyyYl90hBPeN9fZAgO21uLn5K8wlJvg5v+PVJidEJscNJ1a49d7DKPQh14GgCcYqPvXaSab+1al8JMRzqoavnyxBF2304CgjKK2hYFlfN6TATibhnFuf+IqEoz0tz3h22l8KLavNcZKXJNDyiu6cCTubM9WEDlBJGkEtCJqGlwwWa7uqmkmV5XWhA1io4jVhkghwP+GU3Gscxc/RJt73Grd1FtWbHtXZz8/OoxcWxpnTJlKqFhcPz3qEkApngO76ve5YGZ00XPR1K2Sf4MHtJ9d2kObPkLhp6qu6aU7557KqB1OYCd6s9sMEXryHO1MXE0bTnX6OOrxKnxvORXBx2POt3lKSWciWgx6qsoqclRqUXjyl7aavRPqs+lgaHVXdtN0sj5WWelMQbpGbNkZ1rOCvUbiiLWtrSWfMVSJr9UBtzfmhPjHQk6pkfS7JVAqsT1OzU8lvGHWheEZJp0eZ0QSwXcpkxjI3lUUrDa3HSmKfbWkqCgAxG4gqbd6mjimT+U1IEQENd8bVO//oOo3BO4aDwW3vBg3ICDi8tE5Yc2bt7bb9/ZZbPOSPf2WTXZcarvLOzvC3HovqY0i7fZG6smDFgcC2eXFyxEjTlW95Yn1w/dlkS2tDca+tRu21KVFtgCCR0RuPcvL7Y7Uhw+OOSBjlSaMzd6jok9p8Xi7lwX7UzpixFLW1IR3b01AssMnH5doKWxrMiFevgurU0DzlIsLOkAwzW6ITA02XsLJth2apN9BNJJEgTLugoWpC3SrWEPaz2IaY8fbe2xzPFWf2HKg1qn1Wp0bo1BqvQK+H/Lk1fOE0CV9OVC9ZPqlWqSpujSptZWJtTVG+uyJsd7vnaOGwekuW6G6NNKmYbv+3N1BIx1BYHSj8LaOXidwuwOADXUHxTUPdj5xaj39uwpEFbaObSbIXx/KGseYKZeUW55gosGZtedIeeylarqL7s9f92rqHxkgq1vM4UiRRksff/1IbH7hg8LKPWnHsu3yv2icRc1tfnyzd/s4WTEbn0vi7E9kMCBsWieGvptABIc7oXXKu6NmdxWvuFHLUsXhZ05yroBRA3rv7m1ffIzxVMbhEkXvb0v0tB86zI9NRnpRdI84zj26/TWRTwwOdKtjWqjtTcbXiQWUUc4+BHDz2vsxUmygZKhhYV78uuNGvNQgYgwqRkiYOL5GdlUG4DsaYIuBs0p0XILibM2CPPMAQqL6IbCSGQQN+5whVXh3swL6GYovJ3YHKf13xaiSXspyU+egrL9O8QO0QelolGHKMwF+Z9ewo0O6dW8hYqs5vWC/POsnEMPFb05n19iK5YtzQMThkWRUnDesZUdvrHE82VFq0pqDMlFbGdhxTo4reAZAJF09U6fKZHoVaETKf/s5DuTB6996+dzKGmYdP8Ne/10F7KEHD4se2tK+wxdbjmN2rGR1N8ZmKA64biHVlJPLGaDQODG4PErNeZacQvFxjm31YxeAy6pVrsA/GnyU9e49LrpcLZr84AaS9m86FhyqxAmloCs9voKVFVeL09RYy7nmHjAWAafQ8X4s3gcLLdH6ScrE3iAIjX6SNv6um/tqg7OfFn9r8ggW89YQGEdJ7MITa9lisKUqIswiLvCt6qkTiePP73sd7a9MSW6G2BBw7R7CzBf0yIoQsAIP701Oo2oeYDOUT3wiHIPoTgXsadFgTgL7/t8Rvzb8Jao/P1oqX8MZEQ5QZnXfO/6+BnfN0F8ZJJTgBydv+i44eIc63+9eeUaP/xbaRmFod10VCT32g4BhdN/Ci2y0d7MaZTLroHNHVS21WTLn92Wa03WJsboIttSlNZH2C/FgNHBId/LXTxaW3HJhzuqogjJ4dX5nfnKhhMHrdbc/MLEfVNbamlJEf8beZbMLzitex0gMB+LNGX+OPZy34V4q+XzdWpwuVyAQuVxCTeJ9nJDJk0La0gbcwmGrshdevdORBnluXBeuJbkaO/8mhUTksCBPZ97ydI4T+2IY/kIVk9pwriFlC5f65+qxHEb//h7I6q8xizXgqNX9qwRImlvZi9l+9hbh2HQTJhdhrf6Fg6oOjh1RkKn58sZ50YBEzA0vfn/rUtufeKPDrwHve5841ETPP76tKV2d4rniT3sv7Gem0ba8yhFbH+BTnHfzapK9NkDz+z5amV07VhXYyB5lXsJj+Hydi5YutBho5W46MqGXEocufu02fcuJdx1wUHdEAG9Inr814WkLW4+dny2a+rvT4jnGMTqxqciSbf/lPyiGsza8u2k3RbH/4/XbDlTFve9c8w3pnb9K8OKkSQ+XzkmdM/tCx+CfDvQOea4nQb0QKxSzdCpP+TGgcdwXlfF9UbBrauDiEmVBkWcLZOdfWkat4TcsguLgqFeeahgXgF+u6lfOW7GZ+NAa7JVKZbIhQIFudEZvPh+4C+rLFTD56cTIDASp+NmKKIyw3HhCFhnBFiC9bS2E9mV+LDyTTvimhF/20zF4X4nypjIfLa0m08H9e01CCvVSyKEg4u4tkEKBSh2NrythNbSdTbVFIOiXZHGb6KDliglH4CTV8vwAjwX5/3PqpsbAguKNNpc0pbo6RY5vZd9NeLiBZnSrIq02ShZQlFJg+rEgGR+mAqR9AiYK3C+H1f7jucvUoo3VUoRw46rcL4umPEiQSrFFam9hcpFZoYwg4sbytbt63zCGUUKGGMx7gx6d6L+74nqawbiIzI7btYt15EKlBbGpJlsmdk+Fy49zYu0XVFSQhaXZTYFWm2dQkzwaZE5U7A6WRUYXy9hHMihxpwVJZ4H2Pb8DVcmIApzEaD8H/81NbNy5ZMH+nqaGqsjUWrgn6bxbBq6LpBMdW9F7eaWA5roXgGaEpEaYnILFkNM3lNiXbDEhU3HKLuHbgdDjc4AF3aPM0GYQYyq+axhiSyDMnBSqy0uHvH5oXBinJUyVpxGRMZixJdUoBiJg+ZIajI2TMI9M+HKol919B5C63RevHNzdcIIevRhJHIfkw/J1P8HKyj9PJm8xBJBRUpNasKw0b1YA0J4kxj77+ZnDzavovd60WES4YgKcoUhomk5HXj6zT+tFQhk6yYMQI5lz859JUw2qOdifXsDRChNiyablKlmNGE9G0mymSFOi0nVoVg/QEpBJEdsFuzTK6lgw5pPavlvEfO2MoOHYupeQgvcSa/16P+5ntqPtdd0bofQiUrK2q6dweh3CslGthzwBrSyLBF09R78YbJgpAMJpGbHpquJjpZBRG4s/RzsdRlOrEW57KCjM7kQw6x8XUnnS2Ev60NQkjUgDGcEWsaei9FWrDsIOLLm5eSivoIKs8NCbkSSlx18YwkUxnlktQ5QRZClqqFN6q0+f5TUDsXqiJzLDmkGf3R/1D+rxIxmo1kLbKA6lEtf8OSwEESdGsuolWtlbl/W7hBKGCRgWkumLVp8bPpM7w0ticl725Kmna7E8txkoIbcxJi3eoreLnZvE1aH0u27c3FkjFBTXBclXZka5M9VDcJ2mtYRSVXjpvDXkETQ7iHCikoXAjUW8yGVctUFaaO5SOfFrUF+rhDkJKXdYQLFGpY28P3SzZhu3qYEFytcAz/GLjQIPTA2LKhh8p3BRs90WNZ6d7LljnFOJQjS1mhk65wKmM5hom33yayBJUwq8PWGdNGMEDAJIXAfF22bt+WqWtRkWeBZ5m8vScO71o53P4uQslBIsUwOgWEZK7kHQoViqpsncY8uEBQuuXcYocrIK1zWSmrm4etLApwQvktBUjNjJOm1wxtmcusEcuxrFpXrZRU9swlHNoAjWmLM9KxwHqlzy+H1k8jnLm49jK4q4sRNe/d2E9KoXKfCZe3Lx3EeE68+x5Klg7s5mOEEDL2zl+b0a4pM4O1iZ6LEllUlApSqiEPb4hQ6izSmvZlk5QIBoWcmOK8KIw1iQ3PzDtzuHktmNW+9wgt+Gpslsigh/Bcj91yj1yzdqM5ZwZ7TtOj/cDqRYwKj5RXvmb5bGzeb5s68Mlt3LB6xYJ5A/0dbfW10apw0GrJX16jqgx9yxRsvL/3D5PouOj7o5d7QaKwKlm2XDtgDQ0W4tvKKW3t2GV2pW3rPCcRJtKCzkRgkKMhEY1ygIu6PJjuE1Zlgq4rjGk0n+SkDfF2jUpRPmL1UEedDodqadm0aeL5PFHqMw8ua7wQ/oWblhwtOU5tedI/ZvGnd63atnrb0sUzhru7OtoTDWjY53XayzegR2paWOhsfe/lAHWnOi7lSpK2rLCTXeG2HeM62x5E0QxQEUfIuGzOeuQ4s7rrieNn5fqdzo7amqDf5bSai1Zt6zQ2qCzyLPRtSzDYi72hVbr3rQ+3IzCCaFAgSASyEbAKuOFKMzCMpdOnJMa9IfU48q2L5Nm/4cjyLwB//f1NGPBvlHvJhf9fs75Qi0BJAAL+5DNUtSxwg9umdq9vdIqgL/0cs0UG8TjWGMD0WO+/48uS19L4H3xZpWEy3Iu/Yp6WlnjZD9GBVj8UHXTxRe0w2fglSDWIxee1+xxgBAKjQ8DyZ7EIK97sfRDjIiEoBHo+S6LcAL6D5jiS9u3jhIhfHCdN+91xSkfUH8e2Y+E4rS0+jrb69eOM9/ar41wt6Wzm0LBwqO99qRET2Rctuu2Op+4pOXHqAd+IIcPZ821jPPJW3VsogIhdu9hH4n4U62LJ7Z44e9AB0Jv3MIlTge6BqQtf6+IO8qYNfmMnSjD/Q/sGHNjppknczv4TNxw5fohbRrpvtEhM7fdod7rJeZuOfOMfuqHF2LCBmLxRMy6x9qXVvmm/+Wkn/Sqr2NNBxW7ksVKJ9I6+V/Lb2LGAFXG7UykyrugRXGQIjp10Ur9xh9d+XzfF2KbbZrr34l82wJfr4mFvO3Dqet9yYFFfjHSdJt6rfioovBfYF8TjLK5HC87LEAvcglI+dnE/ixuigUnLnjkjtIVL12Onx+9y4M+qI+7EJY4ArwWrCmibJc6zs1IBJo44Xulx5NVHfJi4sdCBL44mDrF4CPAQ7/H6oiOMdS/L8a25Y5GCv2MOB/uyKKczsBoye7cotQceCQDd4I1umJ3Hdc4huvfYvA2NJuB02lXh3KZp1X46bzTA5r44sY1I3YX2D9Wq531/4qfXxUtE728u0t9FFXh0CdbW31+DmV88jUbPR49Rg+vVaj5uOnWNxc6dPHvF1TSn+5XPD4OHtn5PZuPCLzrQLzC3QsyPrKwyqquCX4OE7T+10TuPVF/Mrixq4ZB1Vd20cUzC9gb6qfPcx227jPLshwP0Pu+eNAJuFpdTRnerOuZIz1fpovL09/2Uqkr+hQ9LLG0HAAA=) format("woff2");font-display:swap}
+:root{--gold:#ffdfbe;--milk:#fff4e6;--ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--song:Snow,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;width:100%;margin:0;background:#07091b;color:var(--milk);font-family:var(--ui);overscroll-behavior:none}
+body{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;transition:filter .28s,transform .25s;user-select:none}
+button:hover{filter:brightness(1.22)}
+button:active{transform:scale(.962)}
+:focus-visible{outline:2px solid #ffe3ad;outline-offset:6px}
+#stage,#scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#scene{touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#corners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + clamp(12px,3.35vh,36px));left:clamp(17px,3.1vw,65px);right:clamp(17px,3.1vw,65px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#corners button{pointer-events:auto;color:#ffe4c6;height:42px}
+#edit{gap:7px;font:14px var(--song);letter-spacing:.105em}
+#edit svg{width:21px}
+@keyframes spin{to{transform:rotate(360deg)}
+}
+#cta{position:absolute;left:0;right:0;top:87.8%;transform:translateY(-50%);display:flex;justify-content:center;pointer-events:none}
+#letter{position:relative;pointer-events:auto;gap:12px;min-width:208px;height:clamp(46px,6.25vh,57px);padding:0 33px;border-radius:40px;letter-spacing:.16em;font:500 clamp(16px,2.13vh,19px) var(--song);color:#fff1da;text-shadow:0 1px 5px #83254b;background:linear-gradient(110deg,#38172dba,#8b3a53bf 48%,#43182dc4) padding-box,linear-gradient(100deg,#ffbb8e80,#ffddab 23%,#fff4d9 50%,#ffbb8e 74%,#ffe2c582) border-box;border:1px solid transparent;box-shadow:0 0 23px #ff477033,inset 0 0 16px #ffa5ac26,0 3px 16px #08051b5e}
+#letter svg{width:25px;height:24px;overflow:visible;filter:drop-shadow(0 0 3px #ffc17d55)}
+#letter:after{position:absolute;content:"";width:24px;height:24px;right:18%;top:-12px;background:radial-gradient(closest-side,#fff9e7,transparent 95%) center/100% 7%,radial-gradient(closest-side,#fff9e7,transparent 96%) center/7% 86%,radial-gradient(closest-side,#fff3da 5%,#ffcc8377 24%,transparent 85%) center/75% 75%;background-repeat:no-repeat;animation:glint 3s infinite}
+@keyframes glint{0%,100%{transform:scale(.6);opacity:.5}
+50%{transform:scale(1.15);opacity:1}
+}
+#hint{position:absolute;left:0;right:0;top:94%;transform:translateY(-50%);font:13px var(--song);color:#f1deecb8;letter-spacing:.17em;text-align:center;pointer-events:none;text-shadow:0 1px 4px #050616}
+@media(max-aspect-ratio:87/100){#corners{top:calc(env(safe-area-inset-top,0px) + 10px)}
+#edit{font-size:13px}
+#letter{min-width:192px;padding:0 26px;gap:10px}
+#cta{top:86.7%}
+#hint{top:min(93.45%,calc(100% - env(safe-area-inset-bottom,0px) - 13px));font-size:12px}
+}
+@media(max-height:590px){#hint{display:none}
+#cta{top:90.3%}
+#letter{height:39px;min-width:175px;font-size:15px;padding:0 20px}
+#corners{top:7px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+}
+#quality{margin-left:auto;margin-right:10px;min-width:46px;font:500 12px var(--ui);letter-spacing:.09em}
+#quality span{border:1px solid #f8cc9682;display:inline-block;padding:4px 8px 4px 9px;border-radius:9px;line-height:1.2;background:#17132c55;box-shadow:inset 0 0 10px #ffcc880f}
+#quality[aria-pressed=false] span{color:#e2dbd7;border-color:#e2dbd770}
+@media(max-width:410px){#quality{margin-right:4px}
+}
+#qPanel{position:absolute;right:clamp(16px,3.2vw,70px);top:calc(env(safe-area-inset-top,0px) + clamp(12px,3.35vh,36px) + 43px);width:min(267px,89%);border:1px solid #f6c28165;border-radius:19px;z-index:8;padding:18px;background:#141026f7;box-shadow:0 12px 42px #05031492;color:#ffe5c4;font-size:12px;letter-spacing:.04em}
+.qRow,#modes{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#qPanel b{font:16px var(--song)}
+#qRate{font:500 14px var(--ui);font-variant-numeric:tabular-nums}
+#modes{margin:14px 0}
+#modes button{font:500 14px var(--ui);background:#ffded411;flex:1;border-radius:18px;min-height:36px;color:#ffe6da}
+#modes button[aria-pressed=true]{background:#ffdab8;color:#47172a}
+#qPanel p{line-height:1.65;color:#d7c5d0;margin:8px 0 12px}
+#qPanel label{font-size:13px;display:flex;align-items:center;gap:6px;padding-top:11px;border-top:1px solid #ffffff20}
+#qPanel input{accent-color:#f9bd99;width:16px;height:16px;margin:0}
+#speed{position:absolute;bottom:2.3%;left:15px;font:11px var(--ui);letter-spacing:.06em;color:#ffe5b8;background:#0c0a1c88;padding:4px 8px;border-radius:8px;pointer-events:none}
+#overlay{position:fixed;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;background:#070518a8;padding:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto}
+#modal{box-shadow:0 0 0 1px #feebca,0 25px 82px #08051ae3,0 0 44px #ffa58030;position:relative;max-width:392px;width:100%;max-height:100%;overscroll-behavior:contain;overflow:auto;border-radius:12px;background:radial-gradient(90% 57% at 74% 51%,#fffcf3,#fff5e6 85%,#ffedd9);color:#553037;scrollbar-width:thin;animation:unfold .56s cubic-bezier(.14,.73,.21,1) both}
+@keyframes unfold{from{opacity:0;transform:translateY(38px) perspective(850px) rotateX(-14deg) scale(.89)}
+to{opacity:1;transform:none}
+}
+#close{position:absolute;right:7px;top:7px;width:42px;height:42px;z-index:1;color:#9f6358;border-radius:50%}
+#modal section{position:relative;padding:32px 26px 24px}
+#modal section:before{content:"";pointer-events:none;border-radius:6px;position:absolute;inset:7px;border:1px solid #cd99624a}
+#modal h2{margin:0;font:500 22px var(--song);color:#762837;text-align:center;letter-spacing:.09em}
+#modal #read{padding:38px 32px 24px;font-family:var(--song)}
+#read h2{font-size:18px;text-align:left;overflow-wrap:anywhere;margin:14px 0 0}
+.monogram{font:clamp(31px,10.5vw,43px)/1.25 Vibes,cursive;color:#9b303f;text-align:center}
+.rule{display:flex;align-items:center;justify-content:center;color:#bc8847;gap:9px;margin:4px auto 12px}
+.rule:before,.rule:after{content:"";width:28%;height:1px;background:linear-gradient(to right,transparent,#c78a55)}
+.rule:after{transform:rotate(180deg)}
+#bodyText,#by{font-size:16px;line-height:1.92;letter-spacing:.055em;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:justify}
+#by{color:#7a3737;text-align:right;margin:6px 0 18px}
+.seal{display:flex;border-radius:51% 44% 47% 49%;width:51px;height:50px;margin:auto;background:radial-gradient(circle,#b03241 20%,#8b1429 57%,#bc4252 59%,#e46968 63%,#992130 72%);box-shadow:inset 2px 1px 2px #f6807d,1px 2px 1px #71101e,1px 4px 6px #a04f3d66;color:#ffdfa8}
+.seal svg{width:27px;transform:rotate(-9deg);filter:drop-shadow(1px 1px 1px #61101e)}
+.smallTip{margin:12px 0 0;font-size:12px;letter-spacing:.12em;text-align:center;color:#955153}
+label{display:block;margin:15px 0;font:14px var(--ui);color:#713b3e}
+#compose #count{float:right;color:#906462;font-size:13px}
+input,textarea{font-family:var(--ui);display:block;width:100%;border-radius:8px;padding:10px 12px;line-height:1.6;font-size:16px;margin-top:6px;border:1px solid #90503c44;background-color:#fffdf6;outline:none;resize:vertical}
+input:focus,textarea:focus{border-color:#aa3546;outline:0;box-shadow:0 0 0 2px #bc344e1c}
+#modal button:focus-visible{outline-color:#ad5057;outline-offset:1px}
+.fine{font:13px/1.65 var(--ui);color:#805552;margin:12px auto}
+.action,.ghost{border-radius:30px;font-size:16px;line-height:1.2;min-height:46px;letter-spacing:.08em;width:100%}
+.action{background:linear-gradient(130deg,#b13c54,#882137);color:#fff6e2;box-shadow:0 3px 10px #51142321}
+.ghost{border:1px solid #b46769;color:#8d2e40}
+#poster{display:block;border-radius:8px;margin:16px auto 0;max-height:46vh;width:auto;max-width:92%;box-shadow:1px 5px 14px #4c291e42;-webkit-touch-callout:default}
+#share{text-align:center}
+#share .fine{margin:15px auto 12px}
+.shareBtn,#options{display:flex;align-items:center;justify-content:center;gap:12px}
+#options button{color:#8e3844;font-size:14px;padding:10px 4px 4px}
+#options i{width:1px;height:12px;background:#97544659;margin-top:7px}
+#result{font-size:14px;color:#7b3633;margin-top:10px}
+#notice{position:fixed;z-index:3;top:70%;left:50%;transform:translateX(-50%);background:#150f23e3;box-shadow:0 0 18px #0004;color:white;padding:13px 20px;border-radius:22px;text-align:center;width:max-content;max-width:90vw;font:14px var(--ui)}
+#address{margin:5px auto 12px;font-size:14px}
+@media(max-width:363px){#modal #read{padding:37px 22px 20px}
+#modal section{padding:30px 21px 20px}
+.monogram{font-size:29px}
+.action,.ghost{font-size:15px}
+}
+@media(max-height:629px){#overlay{padding:9px 14px}
+#modal #read{padding-top:25px}
+.monogram{font-size:31px}
+#bodyText{line-height:1.65;margin:9px 0}
+#note{height:115px}
+#poster{max-height:40vh}
+label{margin:9px 0}
+}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#hint,#cta{transition:opacity .52s}
+#stage.playing #hint,#stage.playing #cta{opacity:0;pointer-events:none}
+#stage.playing #letter{pointer-events:none}
+#modal.night{background:radial-gradient(ellipse at 50% 0%,#38213d,#171529 56%,#100f24);box-shadow:0 16px 58px #000a,0 0 0 1px #ffcf9c6b,0 0 60px #ff88951b;color:#ffeed8;border-radius:19px}
+#modal.night section:before{border-color:transparent}
+#modal.night h2{color:#ffe3c4;letter-spacing:.13em;font-size:23px}
+#modal.night label{color:#f4d3bf;font:14px var(--ui)}
+#modal.night #close{color:#ffe0cfb3}
+#modal.night section{padding:33px 24px 20px}
+#modal.night input,#modal.night textarea{background:#100c21aa;color:#fff0dc;border-color:#e7b8924d;caret-color:#ffa786}
+#modal.night input::placeholder,#modal.night textarea::placeholder{color:#ccb6b7ab}
+#modal.night input:focus,#modal.night textarea:focus{border-color:#ffc9a0;box-shadow:0 0 8px #ffa0a120}
+#modal.night #count{color:#d7c0ca}
+#modal.night .fine{font-size:13px;color:#c6b6cf;line-height:1.6;letter-spacing:.018em}
+#modal.night .group,#modal.night #options,.two,.saveRow{display:flex;align-items:center;justify-content:center}
+#modal.night .group{justify-content:space-evenly;margin:8px -7px 0}
+.group button,#modal.night #options button,#cancelFilm{font:14px var(--ui);color:#ffe0cd;min-height:38px;padding:4px 3px}
+.group button+button:before{content:'';width:1px;height:13px;background:#ffddca38;position:relative;left:calc(-1.4vw - 1px);left:clamp(-15px,-2.4vw,-4px)}
+#modal.night .action{background:linear-gradient(110deg,#feceab,#ffb7aa 53%,#ffccab);box-shadow:0 5px 19px #f9828124;color:#4b1c2c;font:600 16px var(--ui);letter-spacing:.07em}
+#make{margin:3px 0 8px}
+#modal.night .ghost{border-color:#ffccb38a;color:#ffe5cb}
+#modal.night label{margin:12px 0}
+.two label{flex:1;min-width:0}
+.two input{padding:10px}
+.two .linkHeart{display:inline-block;width:28px;text-align:center;margin-top:24px;color:#ffb3a4;text-shadow:0 0 9px #ff485499;font-size:17px}
+.divider{display:flex;gap:8px;justify-content:center;align-items:center;margin:9px 0 5px;color:#ffca97}
+.divider:before,.divider:after{width:20%;height:1px;content:'';background:linear-gradient(90deg,transparent,#ffbc85ad)}
+.divider:after{transform:rotate(180deg)}
+#note{font-family:var(--song);line-height:1.6;height:min(23vh,185px);min-height:105px}
+#personal{color:#ffdfcd;font:15px var(--song);margin:10px 0 15px;overflow-wrap:anywhere;white-space:pre-wrap}
+#look{width:100%;border-radius:12px;border:1px solid #ffe4ba53;position:relative;overflow:hidden;margin-bottom:19px;background:#130a25}
+#still{width:100%;display:block;max-height:33vh;object-fit:cover}
+#look span{position:absolute;bottom:7%;display:flex;align-items:center;padding:8px 16px;background:#100c229c;border-radius:26px;border:1px solid #ffe2c563;font-size:14px;gap:6px;line-height:1.12}
+#result,#linkResult{font:14px/1.6 var(--ui);margin-top:5px;color:#ffdaae}
+#watch{width:100%;max-height:40vh;display:block;background:#050411;border-radius:10px}
+#movieWrap{margin-bottom:16px}
+#links{text-align:center}
+#links #poster{max-height:40vh;margin:14px auto 18px}
+#pct{font:14px var(--ui);color:#ffdfce;margin-top:6px}
+.saveRow{gap:12px}
+progress{width:100%;accent-color:#f99ca9;height:10px}
+#filmHint{margin-top:13px;min-height:2.8em}
+#modal.night #share{padding-bottom:13px}
+#modal.night button:focus-visible{outline-color:#ffccc2;outline-offset:2px}
+#modal.night button:disabled{opacity:.44}
+@media(max-width:360px){#modal.night section{padding:29px 16px 14px}
+#modal.night h2{font-size:20px}
+.two input::placeholder{font-size:14px}
+.group button{font-size:13px}
+}
+@media(max-height:580px){#modal.night section{padding:23px 18px 10px}
+#modal.night label{margin:6px 0}
+#modal.night .fine{margin:6px auto}
+.divider{margin:3px}
+#still{max-height:30vh}
+#look{margin-bottom:12px}
+}
+#note{height:min(28vh,222px)}
+#hint{color:#f8e5f6d4}
+@media(max-height:649px){#note{height:18vh}
+#modal.night section{padding-top:26px}
+}
+#qPanel label{color:#ffe5c4}
+@media(max-height:360px){#qPanel{top:50px;max-height:calc(100% - 53px);padding:12px;overflow-y:auto}
+#qPanel p{font-size:11px;margin:5px 0 6px}
+#modes{margin:8px 0}
+}
+#qPanel [type=checkbox]{appearance:auto;-webkit-appearance:checkbox}
+#videoMode{display:flex;align-items:center;justify-content:space-between;margin:13px 0 4px;gap:14px}
+#videoMode label{font-size:14px;color:#ffe0c6}
+#format{padding:8px 10px;border-radius:10px;border:1px solid #fad19c66;color:#ffdfc0;background:#25172f;font-size:14px}
+html,body{background:#020407}
+#again{font:14px var(--song);gap:4px;margin-left:18px}
+#corners button{color:#ffd5e4}
+#letter{background:linear-gradient(110deg,#1e131fcb,#591e3bcc 48%,#221424dc) padding-box,linear-gradient(102deg,#ffbbcb80,#ffdae3 43%,#fff3f5,#d87c9580) border-box;color:#ffdee7}
+#qPanel label{margin:8px 0;color:#ffe2ea}
+@media(min-aspect-ratio:124/100){#corners{top:1.4vh;left:3.5vw;right:3.2vw}
+#edit,#again{position:fixed;bottom:5.1%;font-size:clamp(12px,1.5vw,17px);margin:0}
+#edit{left:5%}
+#again{left:calc(5% + clamp(90px,12vw,125px))}
+#quality{margin-left:auto}
+#cta{left:auto;right:5.6%;top:88.8%;width:24%}
+#letter{font-size:clamp(12px,1.32vw,19px);padding:0 1.5vw;height:clamp(32px,6.5vh,56px);min-width:0;gap:7px;white-space:nowrap}
+#hint{top:95%;left:auto;right:5.6%;width:24%;font-size:clamp(10px,.95vw,15px);letter-spacing:.08em}
+#letter svg{width:1.36em}
+}
+@media(max-aspect-ratio:124/100){#cta{top:87%}
+#hint{top:93.7%}
+#corners{top:4px}
+#again,#edit{font-size:12px}
+#again{margin-left:11px}
+#letter{height:clamp(38px,5.95vh,52px)}
+}
+@media(max-height:630px) and (max-aspect-ratio:124/100){#corners{top:0px}
+#letter{min-width:158px;font-size:14px}
+#hint{display:none}
+}
+@media(max-height:455px) and (orientation:landscape){#corners{top:3px}
+#edit,#again{bottom:2%}
+#hint{display:none}
+}
+:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+html,body,#stage{width:100%;height:100%;height:100dvh}
+#overlay{z-index:3000;padding:max(12px,var(--top)) 14px max(12px,var(--bottom))}
+#notice{z-index:3100}
+#expand{width:38px;height:40px;position:relative;opacity:.88;margin-left:5px}
+#expand svg{width:21px;height:21px}
+#expand .closeFull,.immersive #expand .openFull{display:none}
+.immersive #expand .closeFull{display:block}
+#stage.immersive #corners>button:not(#expand),#stage.immersive #cta,#stage.immersive #hint,#stage.immersive #speed{visibility:hidden;opacity:0;pointer-events:none}
+#stage.immersive #expand{margin-left:auto;opacity:.57}
+#stage.immersive #expand:hover{opacity:1}
+#stage.immersive #expand:focus-visible{opacity:1}
+#stage.immersive #scene{cursor:pointer}
+#stage.immersive{position:fixed;inset:0;z-index:2100}
+#again{letter-spacing:.02em}
+#onlineCopy{margin:0 0 8px}
+#overlay #film.alt{background:none;color:#ffe2d9;box-shadow:none;border:1px solid #ffd6cd88;font-size:14px;min-height:38px}
+#watch{object-fit:contain}
+@media(max-aspect-ratio:124/100){#corners{top:max(2px,var(--top));left:max(12px,4vw);right:max(11px,3vw)}
+#corners button{height:38px}
+#cta{top:89%}
+#letter{font-size:clamp(15px,2.05vh,18px);min-width:0;height:clamp(37px,5.64vh,53px);padding:0 25px}
+#hint{top:95.1%;font-size:clamp(11px,1.55vh,14px);letter-spacing:.096em}
+#qPanel{top:calc(44px + var(--top));max-height:calc(90vh - var(--top) - 44px);overflow:auto}
+#speed{top:calc(46px + var(--top))}
+}
+@media(max-aspect-ratio:124/100) and (max-height:660px){#hint{display:none}
+#cta{top:90%}
+#corners{top:var(--top)}
+#letter{height:36px;font-size:14px}
+}
+@media(max-width:350px){#expand{margin:0;width:30px}
+#again{margin-left:7px}
+#edit,#again{letter-spacing:0;font-size:12px}
+}
+/* Allow room at the bottom for the hosting service's two links. */ #overlay{padding-bottom:max(64px,var(--bottom))}
+#still{object-position:50% 0}
+#cta{top:min(89%,calc(100% - 82px))}
+#hint{top:min(95%,calc(100% - 44px))}
+@media(max-height:715px){#hint{display:none}
+}
+@media(max-height:635px){#modal.night #share{padding:20px 15px 7px}
+#modal.night #share .fine{font-size:12px;line-height:1.44;margin:5px 0}
+#share #look{margin:0 0 9px}
+#share #still{max-height:24vh}
+#share #personal{margin:7px auto 10px}
+#share #onlineCopy{margin-bottom:4px}
+}
+@media(min-aspect-ratio:124/100){#hint{top:min(92%,calc(100% - 43px))}
+}
+@media(max-height:505px) and (orientation:portrait){#cta{left:3%;right:auto;top:91%}
+#letter{padding:0 12px;font-size:13px}
+}
+</style>
+
+<main id="stage" data-theme="pink">
+<canvas id="scene" role="button" tabindex="0" aria-label="圣诞快乐。轻点圣诞树，看看星光写下的祝福和雪花，左右滑动或按方向键旋转。"></canvas>
+<div id="corners">
+<button id="edit" aria-label="查看贺卡"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" aria-hidden="true"><path d="M4 20 16.8 7.2M7 17c-1-7.5 7-13 14.5-14.5-.8 3.6-1.9 6.4-3.8 8.7l-4.1.9 2.4 1.1c-2.3 2.7-5.2 4-9 3.8ZM3 21h13"/></svg><span id="editLabel">看贺卡</span></button>
+<button id="again" aria-label="重播开场" title="重播开场"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/></svg>重播</button>
+<button id="quality" aria-expanded="false" aria-controls="qPanel" title="画质与帧率"><span>超清</span></button>
+<button type="button" id="expand" aria-pressed="false" title="全屏欣赏" aria-label="全屏欣赏"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path class="openFull" d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/><path class="closeFull" d="M8 4v5H3M21 9h-5V4M3 15h5v5M16 20v-5h5"/></svg></button>
+</div>
+<section id="qPanel" aria-label="画质与帧率" hidden>
+ <div class="qRow"><b>画质与帧率</b><strong id="qRate">测量中</strong></div>
+ <div id="modes"><button data-mode="0">流畅</button><button data-mode="1">超清</button><button data-mode="2">4K</button></div>
+ <div class="qRow"><span id="qSize"></span><span>目标上限 240 FPS</span></div>
+ <p>这里显示网页绘制帧率。设备、屏幕和浏览器都会影响流畅度。</p>
+ <label for="aurora"><input type="checkbox" id="aurora" checked>极光与湖面倒影</label><label for="showRate"><input type="checkbox" id="showRate">在画面上显示帧率</label>
+</section>
+<output id="speed" hidden>测量中</output>
+<div id="cta">
+<button id="letter"><svg viewBox="0 0 30 24" aria-hidden="true"><defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff8e6"/><stop offset="1" stop-color="#ffc79e"/></linearGradient></defs><rect x="1" y="3" width="28" height="19" rx="2.8" fill="url(#paper)"/><path d="m2 21 11-9m15 9L17 12" stroke="#c8896c" fill="none"/><path d="M1.8 4.5 13.4 14q1.6 1.25 3.2 0L28.2 4.5" fill="#ffefcf" stroke="#c57b61"/><path d="M15 9.1l1.7 3.1 3.5.6-2.6 2.5.5 3.4-3.1-1.6-3.2 1.6.6-3.4-2.6-2.5 3.5-.6Z" fill="#c88137"/></svg><span id="mainLabel">写张圣诞贺卡</span></button>
+</div>
+<div id="hint">轻点圣诞树，预览圣诞祝福</div>
+</main>
+<div id="overlay" hidden>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="headline">
+<button id="close" aria-label="关闭"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.35" fill="none" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<section id="read" hidden>
+<div class="monogram" aria-hidden="true">Merry Christmas</div>
+<div class="rule" aria-hidden="true">✦</div>
+<h2 id="to"></h2>
+<p id="bodyText"></p>
+<p id="by"></p>
+<button class="seal" id="wish" aria-label="重播圣诞祝福"><svg viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M19 4v30M6 11l26 16M6 27l26-16M14 7l5 5 5-5M14 31l5-5 5 5M6 17l7-1-2-7M27 9l-2 7 7 1M6 21l7 1-2 7M27 29l-2-7 7-1"/></svg></button>
+<div class="smallTip">轻触雪花，点亮圣诞树</div>
+</section>
+<section id="compose" class="maker" hidden>
+<h2 id="editorTitle">写张圣诞贺卡</h2>
+<div class="divider" aria-hidden="true"><span>✦</span></div>
+<form id="form" autocomplete="off">
+<div class="two"><label>署名<input id="from" maxlength="12" placeholder="选填" enterkeyhint="next"></label>
+<span class="linkHeart" aria-hidden="true">✦</span>
+<label>送给<input id="who" maxlength="12" placeholder="选填姓名或昵称" enterkeyhint="next"></label></div>
+<label>圣诞祝福<span id="count"></span><textarea id="note" rows="5" maxlength="120" placeholder="写一句节日祝福…" required></textarea></label>
+<p class="fine">名字可以留空。收到链接的人都能看到贺卡内容。</p>
+<button class="action" type="submit" id="make">生成圣诞贺卡</button>
+</form>
+</section>
+<section id="share" class="maker" hidden>
+<h2 id="shareTitle">你的圣诞贺卡</h2>
+<div id="personal"></div>
+<button id="look" aria-label="预览星光动画"><img id="still" alt="粉色圣诞树"><span><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.8 14 8 4 14.2Z"/></svg>重播开场</span></button>
+<div id="movieWrap" hidden><video id="watch" controls playsinline webkit-playsinline preload="metadata"></video></div>
+<button class="action" id="onlineCopy" hidden>复制专属链接</button><div id="videoMode" hidden><label for="format">导出画质</label><select id="format"><option value="60">1080p · 60 帧</option><option value="240">4K · 240 帧</option></select></div>
+<button class="action" id="film">制作微信视频</button>
+<div id="encoding" hidden>
+ <progress id="progress" value="0" max="100"></progress>
+ <div id="pct" role="status"></div>
+ <button id="cancelFilm">取消制作</button>
+</div>
+<div class="saveRow" id="saves" hidden><button class="action" id="saveMovie">保存 MP4</button><button class="action" id="sendMovie" hidden>分享视频</button></div>
+<p class="fine" id="filmHint">微信推荐发视频，24 秒竖屏，无声。对方无需打开网页。</p>
+<div class="group" id="row"><button id="revise">修改内容</button><button id="offline">保存互动版</button><button id="other">微信海报</button></div>
+<div id="result" role="status"></div>
+</section>
+<section id="links" class="maker" hidden>
+<h2 id="linksTitle">分享互动网页</h2>
+<p class="fine">收到链接或海报的人都能看到名字和祝福。如果网页打不开，可以直接发视频。</p>
+<img id="poster" alt="专属二维码海报">
+<input aria-label="专属贺卡链接" id="address" readonly hidden>
+<div class="shareBtn"><button id="download" class="ghost">保存海报</button><button class="action" id="copy">复制链接</button></div>
+<div id="linkResult" role="status"></div>
+<div id="options"><button id="back">返回我的贺卡</button></div>
+</section>
+</div>
+</div>
+<div id="notice" role="status" hidden></div>
+<div class="sr" id="announce" aria-live="polite"></div>
+
+<script id="addressBook" type="application/json">null</script>
+
+<script id="licenses" type="text/plain">Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</script>
+<script src="snowwish.js"></script>
+</body>
+</html>
